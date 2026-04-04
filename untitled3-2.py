@@ -20,6 +20,15 @@ y_var = st.sidebar.selectbox("y axis", ["sales"])
 # Show scatterplot
 px.scatter(df, x=x_var, y= y_var)
 
+fig=px.scatter_mapbox(
+    df,lat="latitude",
+    lon="longitude",
+    size="newspaper",
+    hover_name="City",
+    color="sales",
+    color_continuous_scale=px.colors.sequential.Viridis
+)
+
 st.plotly_chart(fig)
 
 # Dataframe
@@ -29,14 +38,7 @@ st.dataframe
 #Show map
 st.title("I'm the map!!!")
 
-fig=px.scatter_mapbox(
-    df,lat="latitude",
-    lon="longitude",
-    size="newspaper",
-    hover_name="City",
-    color="sales",
-    color_continuous_scale=px.colors.sequential.Viridis
-)
+
 
 fig.update_layout(mapbox_style="carto-positron")
 st.plotly_chart(fig)
